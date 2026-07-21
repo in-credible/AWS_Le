@@ -1,12 +1,47 @@
-# Wade's AWS Automation Scripts
+# Terraform AWS Starter
 
-# Blog
-Scripts from my Blog [wale-adebayo.com/blog](https://wale-adebayo.com/blog)
+A reusable Terraform foundation for an AWS DevOps lab. It creates:
 
-## Gitpod workspace helpers
-The `gitpod/create-resources.sh` and `gitpod/destroy-resources.sh` scripts prepare a Gitpod workspace, install the CDK dependencies, and deploy or remove the `automation-rocks` stacks in `us-east-1` and `us-east-2`. Ensure your AWS credentials are available in the environment before running them (for example via `aws configure` or temporary session variables).
+- One VPC
+- Two public subnets
+- Two private subnets
+- An Internet Gateway
+- Public and private route tables
+- A baseline security group with no inbound access
 
-- Provision: `./gitpod/create-resources.sh`
-- Cleanup: `./gitpod/destroy-resources.sh`
+No NAT Gateway, EC2 instance, load balancer, or database is created by default.
 
-Set `SKIP_BOOTSTRAP=1` when provisioning if your account is already bootstrapped for CDK v1 in the target regions.
+## Prerequisites
+
+- Terraform installed
+- AWS CLI installed
+- AWS credentials configured with permission to create VPC resources
+
+## Usage
+
+```bash
+cp terraform.tfvars.example terraform.tfvars
+terraform fmt -recursive
+terraform init
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+```
+
+## Destroy
+
+```bash
+terraform destroy
+```
+
+## Recommended workflow
+
+1. Use a dedicated AWS sandbox account.
+2. Review every `terraform plan` before applying.
+3. Store state remotely for team use.
+4. Do not commit `terraform.tfvars`, state files, or credentials.
+5. Add CI checks for `terraform fmt`, `terraform validate`, and a security scanner.
+
+## Notes
+
+The private subnets do not have outbound internet access because this starter intentionally does not create a NAT Gateway. That keeps the default deployment simpler and avoids NAT Gateway charges.

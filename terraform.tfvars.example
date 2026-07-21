@@ -1,0 +1,31 @@
+aws_region   = "us-east-1"
+project_name = "devops-lab"
+environment  = "dev"
+vpc_cidr     = "10.20.0.0/16"
+
+public_subnets = {
+  public-a = {
+    cidr_block        = "10.20.10.0/24"
+    availability_zone = "us-east-1a"
+  }
+  public-b = {
+    cidr_block        = "10.20.20.0/24"
+    availability_zone = "us-east-1b"
+  }
+}
+
+private_subnets = {
+  private-a = {
+    cidr_block        = "10.20.110.0/24"
+    availability_zone = "us-east-1a"
+  }
+  private-b = {
+    cidr_block        = "10.20.120.0/24"
+    availability_zone = "us-east-1b"
+  }
+}
+
+additional_tags = {
+  Owner      = "Wale"
+  CostCenter = "training"
+}
